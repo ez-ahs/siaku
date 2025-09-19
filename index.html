@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard SiAKU</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div id="sidebar" class="sidebar">
+    <h4>Menu</h4>
+    <ul class="list-unstyled">
+      <li><button onclick="changeTab('RP')" class="tab active btn btn-light w-100 mb-2">RP</button></li>
+      <li><button onclick="changeTab('FR')" class="tab btn btn-light w-100 mb-2">FR</button></li>
+    </ul>
+    <button onclick="toggleSidebar()" class="btn btn-secondary w-100">Toggle Sidebar</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header class="d-flex justify-content-between align-items-center mb-3">
+      <div id="currentTime"></div>
+      <button id="theme-toggle" class="btn btn-outline-dark" onclick="toggleTheme()">🌙</button>
+    </header>
+
+    <!-- Filter -->
+    <div id="filterRP" class="mb-3">
+      <label for="labelFilter" class="form-label">Pilih Bulan:</label>
+      <select id="labelFilter" class="form-select w-auto d-inline"></select>
+    </div>
+    <div id="filterFR" class="mb-3" style="display:none">
+      <label for="labelFilterFR" class="form-label">Pilih Bulan:</label>
+      <select id="labelFilterFR" class="form-select w-auto d-inline"></select>
+    </div>
+
+    <!-- Chart -->
+    <canvas id="lineChart" height="300"></canvas>
+
+    <!-- Cards -->
+    <div class="card-container mt-3">
+      <div class="card" id="anggaranCard" onclick="showDetailModal('Anggaran', dashboardData?.detailRP || [])">
+        <h5>Anggaran</h5>
+        <p id="anggaranValue">0</p>
+      </div>
+      <div class="card" id="kinerjaCard" onclick="showDetailModal('Kinerja', dashboardData?.kinerjaData || [])">
+        <h5>Kinerja</h5>
+        <p id="kinerjaValue">0%</p>
+      </div>
+      <div class="card" id="distribusiCard" onclick="showDetailModal('Distribusi', dashboardData?.distribusiData || [])">
+        <h5>Distribusi</h5>
+        <p id="distribusiValue">0%</p>
+      </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal fade" id="detaillainnyamodal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 id="detaillainnyamodalLabel" class="modal-title"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>PIC</th>
+                  <th>Judul</th>
+                  <th>Evidence</th>
+                </tr>
+              </thead>
+              <tbody id="detailTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
